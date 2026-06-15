@@ -21,6 +21,7 @@ export default class extends Controller {
         if (!ts) return;
 
         this.#setupLiveRegion(ts);
+        this.#fixClearButton(ts);
         this.#fixBlurBehavior(ts);
         this.#fixArrowKeys(ts);
         this.#fixTabSelection(ts);
@@ -78,6 +79,19 @@ export default class extends Controller {
                     ts.control_input.focus();
                 }
             });
+        });
+    }
+
+    // clear_button plugin: add keyboard activation (Enter/Space) — plugin only wires click
+    #fixClearButton(ts) {
+        const clearBtn = ts.control.querySelector('.clear-button');
+        if (!clearBtn) return;
+        clearBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                clearBtn.click();
+                ts.control_input.focus();
+            }
         });
     }
 
