@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Autocomplete Accessibility PoC{% endblock %}
+
+{% block body %}
+<h1 class="mb-1">Autocomplete — Accessibility PoC</h1>
+<p class="text-muted mb-4">
+    Symfony UX Autocomplete (Tom Select) with fixes for four reported accessibility issues.
+</p>
+
+<div class="card mb-4">
+    <div class="card-header fw-semibold">Accessibility fixes applied</div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+            <strong>Fix 1 — Remove buttons & announcements:</strong>
+            The × remove button on selected items is now keyboard-focusable (Tab stops there) and
+            activatable with Enter or Space. An ARIA live region announces when items are added or removed.
+        </li>
+        <li class="list-group-item">
+            <strong>Fix 2 — Search state cleared on blur:</strong>
+            Tabbing away from a field clears the typed filter so that tabbing back reveals the full
+            unfiltered option list.
+        </li>
+        <li class="list-group-item">
+            <strong>Fix 3 — Arrow keys navigate options:</strong>
+            After the dropdown opens (including when reached by Tab), pressing ↓ seeds the first option
+            as active so subsequent arrow-key navigation works correctly.
+        </li>
+        <li class="list-group-item">
+            <strong>Fix 4 — Tab selects exact match:</strong>
+            Typing a full valid option name (e.g. "France") and pressing Tab now selects that option
+            instead of blanking the field and moving focus.
+        </li>
+    </ul>
+</div>
+
+{{ form_start(form, { attr: { novalidate: 'novalidate', class: 'needs-validation' } }) }}
+
+<div class="mb-4">
+    {{ form_label(form.countrySingle, null, { label_attr: { class: 'form-label fw-semibold' } }) }}
+    {{ form_widget(form.countrySingle) }}
+    <div class="form-text">Single-select from a static list of EU countries.</div>
+</div>
+
+<div class="mb-4">
+    {{ form_label(form.countryMulti, null, { label_attr: { class: 'form-label fw-semibold' } }) }}
+    {{ form_widget(form.countryMulti) }}
+    <div class="form-text">Multi-select. Selected items show a × button — try removing one by keyboard.</div>
+</div>
+
+<div class="mb-4">
+    {{ form_label(form.countryAjax, null, { label_attr: { class: 'form-label fw-semibold' } }) }}
+    {{ form_widget(form.countryAjax) }}
+    <div class="form-text">Results fetched from <code>/api/countries?query=…</code> (type ≥ 3 chars).</div>
+</div>
+
+{{ form_widget(form.submit) }}
+
+{{ form_end(form) }}
+
+{% if submitted %}
+<div class="alert alert-success mt-4">
+    <strong>Submitted values:</strong>
+    <pre class="mb-0 mt-2">{{ submitted | json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+</div>
+{% endif %}
+{% endblock %}

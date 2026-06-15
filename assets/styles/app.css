@@ -1,0 +1,14 @@
+/* Tom Select focus ring to match Bootstrap */
+.ts-wrapper.focus .ts-control,
+.ts-control:focus-within {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Ensure remove buttons show a visible focus indicator */
+.ts-control .item .remove:focus {
+    outline: 2px solid #0d6efd;
+    outline-offset: 1px;
+    border-radius: 2px;
+}
