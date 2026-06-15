@@ -74,6 +74,8 @@ export default class extends Controller {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     btn.click();
+                    // btn is removed from the DOM after click; return focus to the input
+                    ts.control_input.focus();
                 }
             });
         });
